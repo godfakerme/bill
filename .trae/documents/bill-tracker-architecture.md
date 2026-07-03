@@ -5,28 +5,32 @@
 ```mermaid
 graph TB
     subgraph "前端层"
-        A[React 应用] --> B[状态管理 Context]
-        A --> C[路由 React Router]
+        A[Vue 3 应用] --> B[状态管理 Pinia]
+        A --> C[路由 Vue Router]
+        A --> D[UI组件 Element Plus]
     end
 
     subgraph "数据层"
-        D[Local Storage] --> E[账单数据]
-        D --> F[分类配置]
-        D --> G[用户设置]
+        E[sql.js SQLite引擎] --> F[账单数据表]
+        E --> G[分类配置表]
+        E --> H[用户设置表]
+        I[IndexedDB] --> E
     end
 
-    A --> D
+    A --> I
 ```
 
 ## 2. 技术描述
-- **前端框架**: React@18 + TypeScript
-- **样式方案**: Tailwind CSS@3 + 自定义CSS变量
+- **前端框架**: Vue@3 + TypeScript + Composition API
+- **UI组件库**: Element Plus (Vue 3 企业级 UI 组件库)
+- **样式方案**: SCSS + Element Plus 主题定制
 - **构建工具**: Vite
-- **图表库**: Recharts(轻量级React图表库)
-- **图标库**: Lucide React(现代开源图标)
-- **路由**: React Router DOM@6
-- **数据存储**: Local Storage(客户端本地存储)
-- **初始化工具**: Vite初始化工具
+- **图表库**: ECharts (功能强大的可视化图表库)
+- **图标库**: Element Plus Icons + 自定义 SVG 图标
+- **路由**: Vue Router@4
+- **数据存储**: SQLite (通过 sql.js 在浏览器中运行,支持持久化到 IndexedDB)
+- **状态管理**: Pinia (Vue 3 官方推荐状态管理库)
+- **初始化工具**: Vite 初始化工具 (vue-ts 模板)
 
 ## 3. 路由定义
 | 路由 | 用途 | 组件 |
